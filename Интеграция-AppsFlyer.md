@@ -33,15 +33,17 @@ dependencies {
      <action android:name="com.android.vending.INSTALL_REFERRER" />
   </intent-filter>
 </receiver>
-```
+
 <!—Остальные ваши  Broadcast Receiver должны идти следом -->    
 <receiver android:name="MyReceiver" android:exported="true">
 	<intent-filter>
     	<action android:name="com.android.vending.INSTALL_REFERRER" />
 	</intent-filter>
-</receiver>`
+</receiver>
+```
 * Также есть возможность описать свой кастомный BroadcastReceiver
-`public class InstallTracker extends BroadcastReceiver {
+```android
+public class InstallTracker extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
         final String action = intent.getAction();
@@ -50,7 +52,7 @@ dependencies {
          }
     }
 }`
-
+```
 ## Инициализация SDK 
 На странице AppsFlyer Dashboard получаем DEV KEY
 ![](https://support.appsflyer.com/hc/en-us/article_attachments/203035746/DevKey.png)
