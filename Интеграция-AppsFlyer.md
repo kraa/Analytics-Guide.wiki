@@ -3,9 +3,11 @@
 ## Добавление AppsFlyer Android SDK в проект
 
 * В  _/your_project/build.gradle_ добавляем главный репозиторий Maven
-    `repositories {
+```xml
+    repositories {
 	jCenter() 
-    }`
+    }
+```
 * В  _your_project/app/build.gradle_ добавляем зависимость с последней версией библиотеки AppsFlyer (на данный момент 4.6.0)
 `dependencies {
  compile 'com.appsflyer:af-android-sdk:4.6.0'
