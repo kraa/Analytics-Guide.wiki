@@ -42,6 +42,17 @@ dependencies {
 </receiver>
 ```
 * Также есть возможность описать свой кастомный BroadcastReceiver
+```xml
+<receiver
+    android:name=".receiver.InstallTracker"
+    android:permission="android.permission.INSTALL_PACKAGES"
+    android:enabled="true"
+    android:exported="true" >
+    <intent-filter>
+        <action android:name="com.android.vending.INSTALL_REFERRER" />
+    </intent-filter>
+</receiver>
+```
 ```java
 public class InstallTracker extends BroadcastReceiver {
     @Override
