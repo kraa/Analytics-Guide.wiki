@@ -9,26 +9,31 @@ repositories {
 }
 ```
 * В  _your_project/app/build.gradle_ добавляем зависимость с последней версией библиотеки AppsFlyer (на данный момент 4.6.0)
-`dependencies {
- compile 'com.appsflyer:af-android-sdk:4.6.0'
-}`
+```xml
+dependencies {
+    compile 'com.appsflyer:af-android-sdk:4.6.0'
+}
+```
 * В _AndroidManifest.xml_ добавляем необходимые разрешения
-`<uses-permission android:name="android.permission.INTERNET" />
+```xml
+<uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 Опционально:
 <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-<uses-permission android:name="android.permission.READ_PHONE_STATE" />`
+<uses-permission android:name="android.permission.READ_PHONE_STATE" />
+```
 * [Добавить Google Play Services в проект](https://developers.google.com/android/guides/setup)
 
 ## Отслеживание компаний
 
 * Добавить объявление BroadcastReceiver в _AndroidManifest.xml_
-`<receiver android:name="com.appsflyer.MultipleInstallBroadcastReceiver" android:exported="true">
+```xml
+<receiver android:name="com.appsflyer.MultipleInstallBroadcastReceiver" android:exported="true">
   <intent-filter>
      <action android:name="com.android.vending.INSTALL_REFERRER" />
   </intent-filter>
 </receiver>
-
+```
 <!—Остальные ваши  Broadcast Receiver должны идти следом -->    
 <receiver android:name="MyReceiver" android:exported="true">
 	<intent-filter>
