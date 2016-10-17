@@ -72,7 +72,7 @@ public class InstallTracker extends BroadcastReceiver {
 
 Для дальнейшего удобства пропишем данный ключ в строковую константу в ресурсы _strings.xml_:
 ```xml
-<string name="appsflyer_key">xxxxxxxxxxxxxxxxxx</string>`
+<string name="appsflyer_key">xxxxxxxxxxxxxxxxxx</string>
 ```
 Для удобства инициализации AppsFlyer можно добавить ее в отдельный класс. Например такой:
 ```java
