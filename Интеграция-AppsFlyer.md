@@ -160,7 +160,8 @@ public class AppsFlyerEvent {
 new AppsFlyerEvent.Builder(ТИП_СОБЫТИЯ)
        .addBrand(КОД_БРЭНДА)
        .addParameter(КОД_ПАРАМЕТРА, ЗНАЧЕНИЕ_ПАРАМЕТРА)
-       .create();
+       .create()
+       .commit(getApplication());
 ```
 Пример использования:
 ```java
@@ -169,7 +170,8 @@ new AppsFlyerEvent.Builder(AFInAppEventType.PURCHASE)
        .addParameter(AFInAppEventParameterName.PRICE,  "10")
        .addParameter(AFInAppEventParameterName.CURRENCY,  "RUB")
        .addParameter(AFInAppEventParameterName.CONTENT_TYPE, "coin")
-       .create();
+       .create()
+       .commit(getApplication());
 ```
 Класс _AFInAppEventType _описывает основные типы событий треккинга. Класс _AFInAppEventParameterName _описывает основные параметры треккинга.
 
