@@ -175,13 +175,16 @@ new AppsFlyerEvent.Builder(AFInAppEventType.PURCHASE)
 
 Для отслеживания Uninstall необходимо:
 * В _AndroidManifest.xml_ добавить следующие разрешения
-`<uses-permission android:name="android.permission.WAKE_LOCK" />
+```xml
+<uses-permission android:name="android.permission.WAKE_LOCK" />
     <permission android:name="YOUR-PACKAGE-NAME.permission.C2D_MESSAGE"
         android:protectionLevel="signature" />
     <uses-permission android:name="<your-package-name>.permission.C2D_MESSAGE" />
-<uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />`
+<uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+```
 * В _AndroidManifest.xml_ добавить описание сервисов
-`<receiver
+```xml
+<receiver
      android:name="com.google.android.gms.gcm.GcmReceiver"
      android:exported="true">
      <intent-filter>
@@ -192,7 +195,8 @@ new AppsFlyerEvent.Builder(AFInAppEventType.PURCHASE)
      <intent-filter>
            <action android:name="com.google.android.gms.iid.InstanceID"/>
      </intent-filter>
-</service>`
+</service>
+```
 * Расширить класс AppsFlyer добавив строку до вызова startTracking
 `AppsFlyerLib.getInstance().setGCMProjectNumber(application, <gcm_project_number>);`
 Для получения _gcm_project_number _проект должен быть зарегистрирован в [FireBase](https://console.firebase.google.com)(предпочтительнее) или [Google Developers](https://console.developers.google.com/project)
@@ -201,9 +205,11 @@ new AppsFlyerEvent.Builder(AFInAppEventType.PURCHASE)
 ## Треккинг инсталов не с Google Play
 
 Для этого в _AndroidManifest.xml_ необходимо описать информацию о канале получения. Например:
-`<meta-data android:name="CHANNEL" android:value="Amazon" />
+```xml
+<meta-data android:name="CHANNEL" android:value="Amazon" />
 Или
-<meta-data android:name="CHANNEL" android:value="Standalone"/>`
+<meta-data android:name="CHANNEL" android:value="Standalone"/>
+```
 Значение [CHANNEL должно быть зарегистрировано](https://support.appsflyer.com/hc/en-us/articles/207447023-Tracking-Installs-for-Out-Of-Store-Applications) в консоли AppsFlyer.
 
 ## Тестирование работоспособности встроенного AppsFlyer
