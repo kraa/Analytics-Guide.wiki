@@ -55,7 +55,9 @@ public class InstallTracker extends BroadcastReceiver {
 ```
 ## Инициализация SDK 
 На странице AppsFlyer Dashboard получаем DEV KEY
+
 ![](https://support.appsflyer.com/hc/en-us/article_attachments/203035746/DevKey.png)
+
 Для дальнейшего удобства пропишем данный ключ в строковую константу в ресурсы _strings.xml_:
 `<string name="appsflyer_key">xxxxxxxxxxxxxxxxxx</string>`
 Для удобства инициализации AppsFlyer можно добавить ее в отдельный класс. Например такой:
@@ -219,7 +221,9 @@ new AppsFlyerEvent.Builder(AFInAppEventType.PURCHASE)
 * Встроить в свое приложение  AppsFlyer. Приложение может быть как опубликованным в Google Play, так и нет.
 * [Скачать тестовое приложение от AppsFlyer](https://play.google.com/store/apps/details?id=com.appsflyer.referrerSender)
 * Запустив приложение вы увидите подобный интерфейс:
+
 ![](https://support.appsflyer.com/hc/en-us/article_attachments/206374523/1.png)
+
 Нажав на зеленый знак вопроса, высветится окно с данными для “Белого листа”. Отправьте эти данные себе на почту.
 
 ![](https://support.appsflyer.com/hc/en-us/article_attachments/203891763/Test_2.png)
