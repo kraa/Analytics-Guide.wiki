@@ -11,7 +11,7 @@
 
 ## Добавление SDK
 Для подключения sdk к вашему проекту вам необходимо в корневой файл _build.gradle_ добавить библиотеку гугл сервисов 
-'''xml
+```xml
 buildscript {
     // ...
     dependencies {
@@ -19,10 +19,10 @@ buildscript {
         classpath 'com.google.gms:google-services:3.0.0'
     }
 }
-'''
+```
 
 Далее в файл проекта _app/build.gradle_ нужно добавить :
-'''xml
+```xml
 apply plugin: 'com.android.application'
 
 android {
@@ -38,4 +38,4 @@ dependencies {
 
 // ADD THIS AT THE BOTTOM
 apply plugin: 'com.google.gms.google-services'
-'''
+```
