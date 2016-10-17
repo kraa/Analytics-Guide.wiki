@@ -42,7 +42,7 @@ dependencies {
 </receiver>
 ```
 * Также есть возможность описать свой кастомный BroadcastReceiver
-```android
+```java
 public class InstallTracker extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
@@ -51,7 +51,7 @@ public class InstallTracker extends BroadcastReceiver {
               // Обработать событие инстала
          }
     }
-}`
+}
 ```
 ## Инициализация SDK 
 На странице AppsFlyer Dashboard получаем DEV KEY
@@ -59,7 +59,8 @@ public class InstallTracker extends BroadcastReceiver {
 Для дальнейшего удобства пропишем данный ключ в строковую константу в ресурсы _strings.xml_:
 `<string name="appsflyer_key">xxxxxxxxxxxxxxxxxx</string>`
 Для удобства инициализации AppsFlyer можно добавить ее в отдельный класс. Например такой:
-`public final class AppsFlyer {
+```java
+public final class AppsFlyer {
    public void execute(MyApplication application) {
        String devKey = application.getResources().getString(R.string.appsflyer_key);
        AppsFlyerLib.getInstance().startTracking(application, devKey);
@@ -99,14 +100,18 @@ public class InstallTracker extends BroadcastReceiver {
    public void measurementNotification(Activity activity) {
        AppsFlyerLib.getInstance().sendPushNotificationData(activity);
    }
-}`
+}
+```
 Теперь для инициализации библиотеки нам достаточно в onCreate у Application просто вызвать следующий код:
-`new AppsFlyer().execute(this);`
+```java
+new AppsFlyer().execute(this);
+```
 
 ## Треккинг собственных событий
 
 Для удобства треккинга напишем вспомогательный класс, описывающий событие:
-`public class AppsFlyerEvent {
+```java
+public class AppsFlyerEvent {
    final String mEventName;
    final Map<String, Object> mEventValues;
    final Set<Integer> mBrands;
@@ -146,19 +151,24 @@ public class InstallTracker extends BroadcastReceiver {
    public void commit(Context applicationContext) {
        AppsFlyerLib.getInstance().trackEvent(applicationContext, mEventName, mEventValues);
    }
-}`
+}
+```
 В дальнейшем для треккинга какого-либо частного события достаточно будет вызвать следующий код:
-`new AppsFlyerEvent.Builder(ТИП_СОБЫТИЯ)
+```java
+new AppsFlyerEvent.Builder(ТИП_СОБЫТИЯ)
        .addBrand(КОД_БРЭНДА)
        .addParameter(КОД_ПАРАМЕТРА, ЗНАЧЕНИЕ_ПАРАМЕТРА)
-       .create();`
+       .create();
+```
 Пример использования:
-`new AppsFlyerEvent.Builder(AFInAppEventType.PURCHASE)
+```java
+new AppsFlyerEvent.Builder(AFInAppEventType.PURCHASE)
        .addBrand(brandId)
        .addParameter(AFInAppEventParameterName.PRICE,  "10")
        .addParameter(AFInAppEventParameterName.CURRENCY,  "RUB")
        .addParameter(AFInAppEventParameterName.CONTENT_TYPE, "coin")
-       .create();`
+       .create();
+```
 Класс _AFInAppEventType _описывает основные типы событий треккинга. Класс _AFInAppEventParameterName _описывает основные параметры треккинга.
 
 ## Треккинг события Uninstall
