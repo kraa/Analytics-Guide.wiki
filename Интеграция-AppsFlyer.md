@@ -4,9 +4,9 @@
 
 * В  _/your_project/build.gradle_ добавляем главный репозиторий Maven
 ```xml
-    repositories {
-	jCenter() 
-    }
+repositories {
+    jCenter() 
+}
 ```
 * В  _your_project/app/build.gradle_ добавляем зависимость с последней версией библиотеки AppsFlyer (на данный момент 4.6.0)
 `dependencies {
