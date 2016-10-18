@@ -231,6 +231,24 @@ new AppsFlyerEvent.Builder(AFInAppEventType.PURCHASE)
 ```
 Значение [CHANNEL должно быть зарегистрировано](https://support.appsflyer.com/hc/en-us/articles/207447023-Tracking-Installs-for-Out-Of-Store-Applications) в консоли AppsFlyer.
 
+## DeepLink
+
+Для deepLink на активити необходимо вызвать данный метод в onCreate необходимого активити:
+
+```java
+new AppsFlyer().setDeepLink(this);
+```
+
+Также следует помнить, что все активити, которые должны быть открыты по deeplink должны иметь следующие фильтры интентов в AndroidManifest.xml
+```xml
+<intent-filter>
+               <action   android:name="android.intent.action.VIEW" />
+               <category android:name="android.intent.category.DEFAULT" />
+               <category android:name="android.intent.category.BROWSABLE" />
+               <data     android:scheme="your unique scheme" />
+</intent-filter>
+```
+
 ## Тестирование работоспособности встроенного AppsFlyer
 
 Для этого необходимо:
