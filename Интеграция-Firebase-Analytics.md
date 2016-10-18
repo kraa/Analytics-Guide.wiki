@@ -73,14 +73,19 @@ public class FirebaseEvent {
         }
     }
 
-    public void commit(Context applicationContext) {
+    public void commit(MyApplication application) {
         Bundle params = new Bundle();
         for (Map.Entry<String, String> entry : mEventValues.entrySet()) {
             String key = entry.getKey();
             String value = entry.getValue();
             params.putString(key, value);
         }
-        FirebaseAnalytics analytics = FirebaseAnalytics.getInstance(applicationContext);
+        FirebaseAnalytics analytics = FirebaseAnalytics.getInstance(application.getApplicationContext());
+
+        // userId - идентификатор пользователя , для более удобного и информативного треккинга
+        String userId = Integer.toString(application.getUserID());
+        analytics.setUserId(userId);
+
         analytics.logEvent( mEventName, params );
     }
 }
