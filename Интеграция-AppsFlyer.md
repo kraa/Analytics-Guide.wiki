@@ -223,7 +223,7 @@ AppsFlyer's In-App Events Report предоставляют in-app действ�
 | App Version | App Version | 
 | Operator | Operator | 
 | Carrier | Carrier | 
-| Sub Param 1-10(af_sub1-10) | Additional parameter that can be placed on the link | 
+| Sub Param 1-6(af_sub1-6) | Additional parameter that can be placed on the link | 
 
 ## Треккинг события Uninstall
 
@@ -292,7 +292,7 @@ new AppsFlyer().setDeepLink(this);
 * [Скачать тестовое приложение от AppsFlyer](https://play.google.com/store/apps/details?id=com.appsflyer.referrerSender)
 * Запустив приложение вы увидите подобный интерфейс:
 
-![](https://support.appsflyer.com/hc/en-us/article_attachments/206374523/1.png)
+![](https://support.appsflyer.com/hc/en-us/article_attachments/206374523/1.png | height=100)
 
 Нажав на зеленый знак вопроса, высветится окно с данными для “Белого листа”. Отправьте эти данные себе на почту.
 
