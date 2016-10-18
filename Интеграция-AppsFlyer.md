@@ -65,7 +65,7 @@ public class InstallTracker extends BroadcastReceiver {
     }
 }
 ```
-## Инициализация SDK 
+## Инициализация SDK (треккинг события Install)
 На странице AppsFlyer Dashboard получаем DEV KEY
 
 ![](https://support.appsflyer.com/hc/en-us/article_attachments/203035746/DevKey.png)
