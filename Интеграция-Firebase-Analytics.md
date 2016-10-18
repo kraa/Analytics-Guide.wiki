@@ -43,3 +43,45 @@ dependencies {
 // ADD THIS AT THE BOTTOM
 apply plugin: 'com.google.gms.google-services'
 ```
+
+```java
+public class FirebaseEvent {
+    final String mEventName;
+    final Map<String, String> mEventValues;
+
+    public FirebaseEvent(Builder builder) {
+        mEventName = builder.mEventName;
+        mEventValues = builder.mEventValues;
+    }
+
+    public static class Builder {
+        final String mEventName;
+        final Map<String, String> mEventValues;
+
+        Builder (String eventName) {
+            mEventName = eventName;
+            mEventValues = new HashMap<>();
+        }
+
+        public FirebaseEvent.Builder addParameter(String parameterName, String value) {
+            mEventValues.put(parameterName, value);
+            return this;
+        }
+
+        public FirebaseEvent create() {
+            return new FirebaseEvent(this);
+        }
+    }
+
+    public void commit(Context applicationContext) {
+        Bundle params = new Bundle();
+        for (Map.Entry<String, String> entry : mEventValues.entrySet()) {
+            String key = entry.getKey();
+            String value = entry.getValue();
+            params.putString(key, value);
+        }
+        FirebaseAnalytics analytics = FirebaseAnalytics.getInstance(applicationContext);
+        analytics.logEvent( mEventName, params );
+    }
+}
+```
