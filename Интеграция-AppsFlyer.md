@@ -292,7 +292,7 @@ new AppsFlyer().setDeepLink(this);
 * [Скачать тестовое приложение от AppsFlyer](https://play.google.com/store/apps/details?id=com.appsflyer.referrerSender)
 * Запустив приложение вы увидите подобный интерфейс:
 
-![](https://support.appsflyer.com/hc/en-us/article_attachments/206374523/1.png | height=100)
+![](https://support.appsflyer.com/hc/en-us/article_attachments/206374523/1.png){:height="24px" width="48px"} 
 
 Нажав на зеленый знак вопроса, высветится окно с данными для “Белого листа”. Отправьте эти данные себе на почту.
 
