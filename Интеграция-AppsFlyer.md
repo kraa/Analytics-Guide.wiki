@@ -193,7 +193,7 @@ AppsFlyer's In-App Events Report предоставляют in-app действ�
 
 Для каждого in-app действия доступна следующая информация:
 
-| Column Name | Description |
+| Column Name | Описание |
 | --- | --- |
 | Click Time | Click time - Example 2014-01-01 21:42:01 |
 | Install Time | Install time - Example 2014-01-01 21:42:01 |
@@ -311,13 +311,14 @@ new AppsFlyer().setDeepLink(this);
 
 Если же программа выдаст ошибку, то по ее коду можно понять в чем проблема:
 
-
-1. Please make sure you have added your app to the AppsFlyer's dashboard -Add your package name in your AppsFlyer dashboard.
-2. Your_PackageName is not installed - Install your integrated app and run the test again.
-3. android.permission.INTERNET is missing from the AndroidManifest.xml - Add the Internet permission to your app’s manifest, without it the SDK will not run.
-4. This app cannot be monitored. Please make sure you are using AppsFlyer SDK version 4.4.0 or higher, and that the BroadcastReceiver is correctly configured - Upgrade your SDK’s JAR file (or build.gradle) to the latest, and make sure to properly include AppFlyer’s BroadcastReceiver (Which must be the first ‘INSTALL_REFERRER’ receiver in your application tag).
-5. AppsFlyer’s BroadcastReceiver is missing from the AndroidManifest.xml - Your referrer could not be collected from the app (this message applies for unpublished apps as well). Make sure you integrated your BroadcastReceiverproperly.
-6. Google Services is not integrated correctly - Could not collect your Advertising ID from the app. Make sure to properly integrate Google Play Services in your app, as this can cause a problem with attribution.
-7. Dev Key could not be verified. Please check your dashboard for your account’s Dev Key - Make sure you entered the proper Dev Key, which can be found in your dashboard under “SDK Integration” tab
-8. This app can not be monitored. Please make sure that you have and active internet connection, and that sendDeepLinkData() is presend in your deeplinked activity - Your app is being opened via your browser - a bad internet connection may lead to the Test App being timeout. If you do not use sendDeepLinkData() in your activity, the deeplink launch will not be attributed.
-9. You are trying to test a Plugin. The Integration Test App currently supports only Native Android apps. -The Test App does not support Unity plugin.
+| Код ошибки | Текст | Описание |
+| --- | --- | --- |
+| 1 | Please make sure you have added your app to the AppsFlyer's dashboard | Add your package name in your AppsFlyer dashboard. |
+|2 | Your_PackageName is not installed | Install your integrated app and run the test again. |
+| 3 | android.permission.INTERNET is missing from the AndroidManifest.xml | Add the Internet permission to your app’s manifest, without it the SDK will not run. |
+| 4 | This app cannot be monitored. Please make sure you are using AppsFlyer SDK version 4.4.0 or higher, and that the BroadcastReceiver is correctly configured | Upgrade your SDK’s JAR file (or build.gradle) to the latest, and make sure to properly include AppFlyer’s BroadcastReceiver (Which must be the first ‘INSTALL_REFERRER’ receiver in your application tag). |
+| 5 | AppsFlyer’s BroadcastReceiver is missing from the AndroidManifest.xml | Your referrer could not be collected from the app (this message applies for unpublished apps as well). Make sure you integrated your BroadcastReceiverproperly. |
+| 6 | Google Services is not integrated correctly | Could not collect your Advertising ID from the app. Make sure to properly integrate Google Play Services in your app, as this can cause a problem with attribution. |
+| 7 | Dev Key could not be verified. Please check your dashboard for your account’s Dev Key | Make sure you entered the proper Dev Key, which can be found in your dashboard under “SDK Integration” tab. |
+| 8 | This app can not be monitored. Please make sure that you have and active internet connection, and that sendDeepLinkData() is presend in your deeplinked activity | Your app is being opened via your browser - a bad internet connection may lead to the Test App being timeout. If you do not use sendDeepLinkData() in your activity, the deeplink launch will not be attributed. |
+| 9 | You are trying to test a Plugin. The Integration Test App currently supports only Native Android apps. | The Test App does not support Unity plugin. |
