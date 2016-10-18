@@ -187,7 +187,7 @@ new AppsFlyerEvent.Builder(AFInAppEventType.PURCHASE)
        .create()
        .commit(getApplication());
 ```
-Класс _AFInAppEventType _описывает основные типы событий треккинга. Класс _AFInAppEventParameterName _описывает основные параметры треккинга.
+Класс _AFInAppEventType_ описывает основные типы событий треккинга. Класс _AFInAppEventParameterName_ описывает основные параметры треккинга.
 
 AppsFlyer's In-App Events Report предоставляют in-app действия только из non-organic установок.
 
@@ -223,7 +223,7 @@ AppsFlyer's In-App Events Report предоставляют in-app действ�
 | App Version | App Version | 
 | Operator | Operator | 
 | Carrier | Carrier | 
-| Sub Param 1-5(af_sub1-5) | Additional parameter that can be placed on the link | 
+| Sub Param 1-10(af_sub1-10) | Additional parameter that can be placed on the link | 
 
 ## Треккинг события Uninstall
 
