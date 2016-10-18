@@ -193,7 +193,7 @@ new AppsFlyerEvent.Builder(AFInAppEventType.PURCHASE)
 
 AppsFlyer's In-App Events Report предоставляют in-app действия только из non-organic установок.
 
-Для каждого in-app действия доступна следующая информация:
+Для каждого in-app действия доступна следующая информация по-умолчанию:
 
 | Column Name | Описание |
 | --- | --- |
