@@ -74,7 +74,7 @@ public class InstallTracker extends BroadcastReceiver {
 ```xml
 <string name="appsflyer_key">xxxxxxxxxxxxxxxxxx</string>
 ```
-Для удобства инициализации AppsFlyer можно добавить ее в отдельный класс. Например такой:
+Для удобства инициализации AppsFlyer можно добавить ее в отдельный класс. Например, такой:
 ```java
 public final class AppsFlyer {
    public void execute(MyApplication application) {
