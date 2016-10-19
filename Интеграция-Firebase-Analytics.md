@@ -156,13 +156,23 @@ public class FirebaseEvent {
 }
 ```
 
-Пример использования в приложении:
+Пример использования в приложении с использованием событий встроенных в FireBase:
 
 ```java
 new FirebaseEvent.Builder(FirebaseAnalytics.Event.SELECT_CONTENT)
     .addParameter(FirebaseAnalytics.Param.ITEM_ID, mId)
     .addParameter(FirebaseAnalytics.Param.ITEM_NAME, mName)
     .addParameter(FirebaseAnalytics.Param.CONTENT_TYPE, mContent)
+    .create()
+    .commit(getApplication());
+```
+
+Пример использования в приложении с использованием собственных событий:
+
+```java
+new FirebaseEvent.Builder("image_info")
+    .addParameter("image_name", mName)
+    .addParameter("image_size", mSize)
     .create()
     .commit(getApplication());
 ```
