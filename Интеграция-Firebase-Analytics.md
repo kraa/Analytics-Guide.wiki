@@ -44,6 +44,49 @@ dependencies {
 apply plugin: 'com.google.gms.google-services'
 ```
 
+## Инициализация аналитики
+
+Для дальнейшего удобства опишем класс настройки объекта аналитики и его получения
+
+```java
+public class FirebaseAnalyticsInstance {
+    private final FirebaseAnalytics mAnalytics;
+
+    public FirebaseAnalyticsInstance(MyApplication application) {
+        mAnalytics = FirebaseAnalytics.getInstance(application.getApplicationContext());
+        configurFirebaseAnalytics(application);
+    }
+
+    public FirebaseAnalytics getAnalyticsInstance() {
+        return mAnalytics;
+    }
+
+    private void configurFirebaseAnalytics(MyApplication application) {
+        // userId - идентификатор пользователя , для более удобного и информативного треккинга
+        String userId = Integer.toString(application.getUserID());
+        mAnalytics.setUserId(userId);
+    }
+}
+```
+
+Его инициализацию необходимо произвести в вашем классе Application, в методе _onCreate()_
+
+```java
+@Override
+public void onCreate() {
+    super.onCreate();
+    mFirebaseAnalyticsInstance = new FirebaseAnalyticsInstance(this);
+}
+```
+
+Также в Application необходимо описать метод получения объекта аналитики:
+
+```java
+public FirebaseAnalytics getmFirebaseAnalytics() {
+    return mFirebaseAnalyticsInstance.getAnalyticsInstance();
+}
+```
+
 ## Обработка собственных событий
 
 Для удобства обработки собственных событий введем новый класс описывающий событие:
@@ -84,12 +127,7 @@ public class FirebaseEvent {
             String value = entry.getValue();
             params.putString(key, value);
         }
-        FirebaseAnalytics analytics = FirebaseAnalytics.getInstance(application.getApplicationContext());
-
-        // userId - идентификатор пользователя , для более удобного и информативного треккинга
-        String userId = Integer.toString(application.getUserID());
-        analytics.setUserId(userId);
-
+        FirebaseAnalytics analytics = application.getmFirebaseAnalytics();
         analytics.logEvent( mEventName, params );
     }
 }
