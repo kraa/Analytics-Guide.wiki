@@ -201,7 +201,7 @@ new FirebaseEvent.Builder(FirebaseAnalytics.Event.SELECT_CONTENT)
 | FirebaseAnalytics.Event.SIGN_UP | Когда пользователь регистрируется в системе. Позволяет увидеть способ регистрации (Google account, email address, итп.) | FirebaseAnalytics.Param.SIGN_UP_METHOD |
 | FirebaseAnalytics.Event.SEARCH | Когда пользователь ищет что-либо в приложении | FirebaseAnalytics.Param.SEARCH_TERM |
 
-### Коммерция
+### Электронная торговля
 
 | Наименование | Когда использовать | Соответствующие параметры |
 | --- | --- | --- |
