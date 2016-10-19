@@ -87,6 +87,29 @@ public FirebaseAnalytics getmFirebaseAnalytics() {
 }
 ```
 
+## Автоматически собираемые события
+
+Следующий список событий будет отправляться автоматически и не требует вмешательства разработчика:
+
+| Наименование события | Когда происходит |
+| --- | --- |
+| first_open | Первый раз когда пользователь открывает приложение после установки/переустановки приложения. |
+| in_app_purchase | При inApp оплате пользователем через App Store на iTunes или Google Play. product ID, product name, currency, и quantity отправляются в качестве параметров. Такие события как возврат денег не отслеживаются, поэтому данные в Google Play Developer Console и аналитике могут отличаться |
+| user_engagement | Периодически, когда работает приложение |
+| session_start | Когда пользователь включает приложение на длительность превышающую минимальную длительность сессии, после простоя, приведшего к таймаут сессии. |
+| app_update | Когда происходит апдейт на новую версию и запуск приложения. Id предыдущей версии отправляется как параметр | 
+| app_remove | Когда приложение удалено с устройства. This event is different from the Daily uninstalls by device and Daily uninstalls by user metrics, which are both reported by Google Play Developer Console. The app_remove event counts the removal of application packages, regardless of the installation source, and the count changes depending on the date range you are using for the report. The Daily uninstalls by device and Daily uninstalls by user metrics count the removal of application packages only when they were installed from Google Play, and are reported on a daily basis.
+os_update	when the device operating system is updated to a new version. The previous operating system version id is passed as a parameter. |
+| app_clear_data | Когда пользователь чистит или сбрасывает данные приложения, сбрасывает настройки. |
+| app_exception	| Когда приложение выбрасывает исключение. |
+| notification_foreground | Когда нотификация, отправленная при помощи Firebase Notifications, принята, и приложение запущено. |
+| notification_receive | Когда нотификация, отправленная при помощи Firebase Notifications, принята, и приложение свернуто. |
+| notification_open | Когда пользователь открывает нотификацию, отправленную при помощи Firebase Notifications. |
+| notification_dismiss | Когда пользователь отменяет нотификацию, отправленную при помощи Firebase Notifications. |
+| dynamic_link_first_open | Когда пользователь в первый раз открывает приложение через dynamic link.  |
+| dynamic_link_app_open | Когда пользователь открывает приложение через dynamic link  |
+| dynamic_link_app_update | Когда пользователь обновляет приложение через dynamic link  |
+
 ## Обработка собственных событий
 
 Для удобства обработки собственных событий введем новый класс описывающий событие:
