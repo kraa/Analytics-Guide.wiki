@@ -99,7 +99,7 @@ public class FirebaseEvent {
 
 По умолчанию с каждого пользователя собирается следующий набор данных:
 | Наименование | Тип | Описание |
-|---|---|---|
+| --- | --- | --- |
 | Age |	Text | Identifies users by six categories: 18-24, 25-34, 35-44, 45-54, 55-64, and 65+ |
 | App Store | Text | The store from which the app was downloaded and installed. |
 | App Version | Text | The versionName (Android) or the Bundle version (iOS) |
@@ -114,6 +114,6 @@ public class FirebaseEvent {
 | New/Established | N/A | New: First opened the app within the last 7 days. Established: First opened the app more than 7  days ago. |
 | OS Version | Text | The version of the device OS (e.g. 9.3.2 or 5.1.1) |
 
-Также можно добавлять и собсственные данные о пользователе. Для этого необходимо: 
+Также можно добавлять и собственные данные о пользователе. Для этого необходимо: 
 * Зарегистрировать данное свойство в консоли FireBase
 * Добавить передачу данного свойства. 
