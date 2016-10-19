@@ -179,7 +179,7 @@ new FirebaseEvent.Builder("image_info")
 
 ## Треккинг открытия экрана
 
-Для отслеживания переходов на экраны можно отправлять следующее событие из метода _onCreate_ интересующих нас экранов:
+Для отслеживания переходов на экраны **можно** отправлять следующее событие из метода _onCreate_ интересующих нас экранов:
 
 ```java
 new FirebaseEvent.Builder(FirebaseAnalytics.Event.SELECT_CONTENT)
