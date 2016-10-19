@@ -44,6 +44,10 @@ dependencies {
 apply plugin: 'com.google.gms.google-services'
 ```
 
+## Обработка собственных событий
+
+Для удобства обработки собственных событий введем новый класс описывающий событие:
+
 ```java
 public class FirebaseEvent {
     final String mEventName;
@@ -90,3 +94,26 @@ public class FirebaseEvent {
     }
 }
 ```
+
+## Данные о пользователе
+
+По умолчанию с каждого пользователя собирается следующий набор данных:
+| Наименование | Тип | Описание |
+|---|---|---|
+| Age |	Text | Identifies users by six categories: 18-24, 25-34, 35-44, 45-54, 55-64, and 65+ |
+| App Store | Text | The store from which the app was downloaded and installed. |
+| App Version | Text | The versionName (Android) or the Bundle version (iOS) |
+| Country | Text | The country the user resides in. |
+| Device Brand | Text | The brand name of the mobile device (e.g. Motorola, LG or Samsung) |
+| Device Category | Text | The category of the mobile device (e.g. mobile or tablet) |
+| Device Model | Text | The mobile device model name (e.g. iPhone 5s or SM-J500M) |
+| First Open Time | Number | The time (in microseconds, UTC) at which the user first opened the app |
+| Gender | Text | Identifies users as either male or female. |
+| Interests | Text | Lists the interests of the user, e.g. "Arts & Entertainment, Games, Sports" |
+| Language | Text | The language setting of the device OS (e.g. en-us or pt-br) |
+| New/Established | N/A | New: First opened the app within the last 7 days. Established: First opened the app more than 7  days ago. |
+| OS Version | Text | The version of the device OS (e.g. 9.3.2 or 5.1.1) |
+
+Также можно добавлять и собсственные данные о пользователе. Для этого необходимо: 
+* Зарегистрировать данное свойство в консоли FireBase
+* Добавить передачу данного свойства. 
