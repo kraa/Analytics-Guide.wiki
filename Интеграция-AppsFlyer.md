@@ -106,6 +106,27 @@ public final class AppsFlyer {
     */
    public void setDeepLink(Activity activity) {
        AppsFlyerLib.getInstance().sendDeepLinkData(activity);
+        AppsFlyerLib.getInstance().registerConversionListener(activity, new AppsFlyerConversionListener() {
+            @Override
+            public void onInstallConversionDataLoaded(Map<String, String> map) {
+                
+            }
+
+            @Override
+            public void onInstallConversionFailure(String s) {
+
+            }
+
+            @Override
+            public void onAppOpenAttribution(Map<String, String> map) {
+                // доступ к атрицуции. Нужен для OneLink
+            }
+
+            @Override
+            public void onAttributionFailure(String s) {
+
+            }
+        });
    }
 
    /**
@@ -286,6 +307,15 @@ new AppsFlyer().setDeepLink(this);
                <data     android:scheme="your unique scheme" />
 </intent-filter>
 ```
+
+## Deeplink с использованием OneLink
+
+Для работы необходимо встроить DeepLink из предыдущего пункта.
+Далее, например, у нас была OneLink ссылка:
+
+`http://<app_name>.onelink.me/1640755593?af_dp=agoda%3A%2F%2Fhome&is_retargeting=true&af_sub1=bangkok`
+
+По DeppLink откроется приложение на активити, в котором описан deeplink, и отработает метод _onAppOpenAttribution_ (класс _AppsFlyer_) в слушателе _AppsFlyerConversionListener_ в котором приходят распарсенные данные из ссылки. По ним мы можем понять какой экран нам открыть итп.
 
 ## Треккинг преходов на экраны по нотификации.
 
