@@ -181,6 +181,25 @@ new FirebaseEvent.Builder("image_info")
 
 Для отслеживания переходов на экраны можно отправлять следующее событие из метода _onCreate_ интересующих нас экранов:
 
+```java
+new FirebaseEvent.Builder(FirebaseAnalytics.Event.SELECT_CONTENT)
+    .addParameter(FirebaseAnalytics.Param.CONTENT_TYPE, "screen")
+    .addParameter(FirebaseAnalytics.Param.ITEM_ID, НАИМЕНОВАНИЕ_ЭКРАНА)
+    .create()
+    .commit(getApplication());
+```
+
+## Предустановленные типы событий и их параметры
+
+Существует список событий (перечислены в классе _FirebaseAnalytics.Event_) и соответствующих им параметров (перечислены в классе _FirebaseAnalytics.Param_). Вот некоторые из них, которые могут быть полезны:
+
+### Базовые события применимые ко всему приложению
+| Наименование | Когда использовать | Соответствующие параметры |
+| --- | --- | --- |
+| FirebaseAnalytics.Event.SELECT_CONTENT | Когда юзер открывает какой-то контент в приложении. можно использовать для треккинга открытия экрана | FirebaseAnalytics.Param.CONTENT_TYPE, FirebaseAnalytics.Param.ITEM_ID |
+| FirebaseAnalytics.Event.SHARE | Когда пользователь делится какой-то информацией в приложении | FirebaseAnalytics.Param.CONTENT_TYPE, FirebaseAnalytics.Param.ITEM_ID |
+| FirebaseAnalytics.Event.SIGN_UP | Когда пользователь регистрируется в системе. Позволяет увидеть способ регистрации (Google account, email address, итп.) | FirebaseAnalytics.Param.SIGN_UP_METHOD |
+| FirebaseAnalytics.Event.SEARCH | Когда пользователь ищет что-либо в приложении | FirebaseAnalytics.Param.SEARCH_TERM |
 
 ## Данные о пользователе
 
