@@ -156,6 +156,17 @@ public class FirebaseEvent {
 }
 ```
 
+Пример использования в приложении:
+
+```java
+new FirebaseEvent.Builder(FirebaseAnalytics.Event.SELECT_CONTENT)
+    .addParameter(FirebaseAnalytics.Param.ITEM_ID, mId)
+    .addParameter(FirebaseAnalytics.Param.ITEM_NAME, mName)
+    .addParameter(FirebaseAnalytics.Param.CONTENT_TYPE, mContent)
+    .create()
+    .commit(getApplication());
+```
+
 ## Данные о пользователе
 
 По умолчанию с каждого пользователя собирается следующий набор данных:
