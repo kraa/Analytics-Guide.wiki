@@ -274,7 +274,7 @@ AppsFlyer's In-App Events Report предоставляют in-app действ�
 Для deepLink на активити необходимо вызвать данный метод в onCreate необходимого активити:
 
 ```java
-new AppsFlyer().setDeepLink(this);
+new AppsFlyer().measurementNotification(this);
 ```
 
 Также следует помнить, что все активити, которые должны быть открыты по deeplink должны иметь следующие фильтры интентов в AndroidManifest.xml
@@ -285,6 +285,14 @@ new AppsFlyer().setDeepLink(this);
                <category android:name="android.intent.category.BROWSABLE" />
                <data     android:scheme="your unique scheme" />
 </intent-filter>
+```
+
+## Треккинг преходов на экраны по нотификации.
+
+Для отслеживания перехода по пуш нотификации на активити необходимо вызвать данный метод в onCreate активити, которая открывается по клику на нотификацию:
+
+```java
+new AppsFlyer().setDeepLink(this);
 ```
 
 ## Тестирование работоспособности встроенного AppsFlyer
