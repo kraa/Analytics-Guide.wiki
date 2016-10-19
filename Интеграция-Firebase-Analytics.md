@@ -201,6 +201,21 @@ new FirebaseEvent.Builder(FirebaseAnalytics.Event.SELECT_CONTENT)
 | FirebaseAnalytics.Event.SIGN_UP | Когда пользователь регистрируется в системе. Позволяет увидеть способ регистрации (Google account, email address, итп.) | FirebaseAnalytics.Param.SIGN_UP_METHOD |
 | FirebaseAnalytics.Event.SEARCH | Когда пользователь ищет что-либо в приложении | FirebaseAnalytics.Param.SEARCH_TERM |
 
+### Коммерция
+
+| Наименование | Когда использовать | Соответствующие параметры |
+| --- | --- | --- |
+| FirebaseAnalytics.Event.ADD_PAYMENT_INFO | Когда пользователь вводит billing информацию | без параметров |
+| FirebaseAnalytics.Event.VIEW_ITEM | Когда пользователь просматривает конкретный товар/предложение | FirebaseAnalytics.Param.ITEM_ID, FirebaseAnalytics.Param.ITEM_LOCATION_ID |
+| FirebaseAnalytics.Event.VIEW_ITEM_LIST | Когда пользователь просматривает список товаров/предложений | FirebaseAnalytics.Param.ITEM_CATEGORY |
+| FirebaseAnalytics.Event.VIEW_SEARCH_RESULTS | Когда пользователь просматривает результат поиска | FirebaseAnalytics.Param.SEARCH_TERM |
+| FirebaseAnalytics.Event.ECOMMERCE_PURCHASE| Когда пользователь совершает оплату | FirebaseAnalytics.Param.COUPON, FirebaseAnalytics.Param.CURRENCY, FirebaseAnalytics.Param.VALUE, FirebaseAnalytics.Param.TAX, FirebaseAnalytics.Param.SHIPPING, FirebaseAnalytics.Param.TRANSACTION_ID |
+| FirebaseAnalytics.Event.PURCHASE_REFUND | Когда произошел возврат | FirebaseAnalytics.Param.QUANTITY, FirebaseAnalytics.Param.CURRENCY, FirebaseAnalytics.Param.VALUE, FirebaseAnalytics.Param.TRANSACTION_ID |
+| FirebaseAnalytics.Event.ADD_TO_CART | Когда пользователь совершает оплату | FirebaseAnalytics.Param.QUANTITY, FirebaseAnalytics.Param.ITEM_CATEGORY, FirebaseAnalytics.Param.ITEM_NAME, FirebaseAnalytics.Param.ITEM_ID, FirebaseAnalytics.Param.ITEM_LOCATION_ID, FirebaseAnalytics.Param.VALUE, FirebaseAnalytics.Param.PRICE, FirebaseAnalytics.Param.CURRENCY |
+| FirebaseAnalytics.Event.BEGIN_CHECKOUT | Когда пользователь начинает оплату | FirebaseAnalytics.Param.COUPON, FirebaseAnalytics.Param.CURRENCY, FirebaseAnalytics.Param.VALUE |
+| FirebaseAnalytics.Event.ADD_TO_WISHLIST | Когда пользователь добавляет вещь в wishlist | FirebaseAnalytics.Param.QUANTITY, FirebaseAnalytics.Param.ITEM_CATEGORY, FirebaseAnalytics.Param.ITEM_NAME, FirebaseAnalytics.Param.ITEM_ID, FirebaseAnalytics.Param.ITEM_LOCATION_ID, FirebaseAnalytics.Param.VALUE, FirebaseAnalytics.Param.PRICE, FirebaseAnalytics.Param.CURRENCY |
+| FirebaseAnalytics.Event.GENERATE_LEAD | | FirebaseAnalytics.Param.VALUE, FirebaseAnalytics.Param.CURRENCY |
+
 ## Данные о пользователе
 
 По умолчанию с каждого пользователя собирается следующий набор данных:
