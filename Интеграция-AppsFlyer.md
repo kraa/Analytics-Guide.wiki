@@ -248,6 +248,24 @@ AppsFlyer's In-App Events Report предоставляют in-app действ�
 | Carrier | Carrier | 
 | Sub Param 1-6(af_sub1-6) | Additional parameter that can be placed on the link | 
 
+## Предустановленные типы событий и их параметры
+Существует список событий (перечислены в классе _AFInAppEventType_) и соответствующих им параметров (перечислены в классе _AFInAppEventParameterName_). Вот некоторые из них, которые могут быть полезны:
+
+| Наименование | Описание | Параметры |
+| --- | --- | --- |
+| AFInAppEventParameterName.ADDED_PAYMENT_INFO | Используется для треккинга конфигурации платежа | AFInAppEventParameterName.SUCCESS |
+| AFInAppEventParameterName.ADD_TO_CART | При добавлении в корзину | AFInAppEventParameterName.PRICE, AFInAppEventParameterName.CONTENT_TYPE, AFInAppEventParameterName.CONTENT_ID, AFInAppEventParameterName.CURRENCY, AFInAppEventParameterName.QUANTITY |
+| AFInAppEventParameterName.ADD_TO_WISHLIST | При добавлении в wishlist | AFInAppEventParameterName.PRICE, AFInAppEventParameterName.CONTENT_TYPE, AFInAppEventParameterName.CONTENT_ID, AFInAppEventParameterName.CURRENCY, AFInAppEventParameterName.QUANTITY |
+| AFInAppEventParameterName.SIGN_UP | Используется для треккинга способа регистрации | AFInAppEventParameterName.REGSITRATION_METHOD |
+| AFInAppEventParameterName.PURCHASE | При треккинге оплаты | AFInAppEventParameterName.REVENUE, AFInAppEventParameterName.CONTENT_TYPE, AFInAppEventParameterName.CONTENT_ID, AFInAppEventParameterName.CURRENCY, AFInAppEventParameterName.QUANTITY, AFInAppEventParameterName.VALIDATED, AFInAppEventParameterName.RECEIPT_ID, AFInAppEventParameterName.ORDER_ID |
+| AFInAppEventParameterName.RATED | При треккинге голосования за приложение/что-либо | AFInAppEventParameterName.RATING_VALUE, AFInAppEventParameterName.CONTENT_TYPE, AFInAppEventParameterName.CONTENT_ID, AFInAppEventParameterName.MAX_RATING_VALUE |
+| AFInAppEventParameterName.SEARCH | При треккинге поиска | AFInAppEventParameterName.CONTENT_TYPE, AFInAppEventParameterName.SEARCH_STRING, AFInAppEventParameterName.DATE_A, AFInAppEventParameterName.DATE_B, AFInAppEventParameterName.DESCRIPTION_A, AFInAppEventParameterName.DESCRIPTION_B, AFInAppEventParameterName.SUCCESS |
+| AFInAppEventParameterName.CONTENT_VIEW | При треккинге просмотра товара | AFInAppEventParameterName.PRICE, AFInAppEventParameterName.CONTENT_TYPE, AFInAppEventParameterName.CONTENT_ID, AFInAppEventParameterName.CURRENCY |
+| AFInAppEventParameterName.CONTENT_VIEW | При треккинге просмотра товара | AFInAppEventParameterName.PRICE, AFInAppEventParameterName.CONTENT_TYPE, AFInAppEventParameterName.CONTENT_ID, AFInAppEventParameterName.CURRENCY |
+| AFInAppEventParameterName.SHARE | При треккинге share | AFInAppEventParameterName.DESCRIPTION |
+| AFInAppEventParameterName.INVITE | При треккинге приглашения | AFInAppEventParameterName.DESCRIPTION |
+| AFInAppEventParameterName.LOGIN| При треккинге login | нет |
+
 ## Треккинг события Uninstall
 
 Для отслеживания Uninstall необходимо:
