@@ -189,6 +189,19 @@ new FirebaseEvent.Builder(FirebaseAnalytics.Event.SELECT_CONTENT)
     .commit(getApplication());
 ```
 
+Или, если нам необходимо отслеживать открытие всех активити, в методе у _Application_, который _implements Application.ActivityLifecycleCallbacks_ 
+
+```java
+@Override
+public void onActivityStarted(Activity activity) {
+     new FirebaseEvent.Builder(FirebaseAnalytics.Event.SELECT_CONTENT)
+        .addParameter(FirebaseAnalytics.Param.CONTENT_TYPE, "screen")
+        .addParameter(FirebaseAnalytics.Param.ITEM_ID, НАИМЕНОВАНИЕ_ЭКРАНА)
+        .create()
+       .commit(getApplication());
+}
+```
+
 ## Предустановленные типы событий и их параметры
 
 Существует список событий (перечислены в классе _FirebaseAnalytics.Event_) и соответствующих им параметров (перечислены в классе _FirebaseAnalytics.Param_). Вот некоторые из них, которые могут быть полезны:
