@@ -334,7 +334,7 @@ new AppsFlyer().setDeepLink(this);
 
 `http://<app_name>.onelink.me/1640755593?af_dp=agoda%3A%2F%2Fhome&is_retargeting=true&af_sub1=bangkok`
 
-По DeppLink откроется приложение на активити, в котором описан deeplink.В параметре af_dp передается ссылка дипплинка. По ней и отработает открытие.
+По DeepLink откроется приложение на активити, в котором описан deeplink.В параметре af_dp передается ссылка дипплинка. По ней и отработает открытие.
 Также в метод _onAppOpenAttribution_ (класс _AppsFlyer_) в слушателе _AppsFlyerConversionListener_ приходят остальные распарсенные данные из onelink ссылки. 
 
 ## Треккинг преходов на экраны по нотификации.
